@@ -3,371 +3,341 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SOPHIST — กวดวิชาโดยนิสิตเก่าจุฬาฯ | Art of Exam Mastery</title>
-  <!-- ฟอนต์ Taviraj (หัวข้อสไตล์วิชาการ/ปรัชญา) และ IBM Plex Sans Thai (เนื้อหา) -->
+  <title>SOPHIST — สถาบันกวดวิชาโดยนิสิตเก่าจุฬาฯ</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600&family=Taviraj:ital,wght@0,500;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
       theme: {
         extend: {
           fontFamily: {
-            sans: ['"IBM Plex Sans Thai"', 'sans-serif'],
-            serif: ['Taviraj', 'serif'],
+            sans: ['"IBM Plex Sans Thai"', '"Plus Jakarta Sans"', 'sans-serif'],
+            display: ['"Plus Jakarta Sans"', '"IBM Plex Sans Thai"', 'sans-serif'],
           },
           colors: {
-            paper: '#FCF9FA',      /* พื้นหลังขาวนวลอมชมพูจางๆ */
-            blush: '#F6ECEF',      /* สีชมพูอ่อนสำหรับกล่องเน้นข้อความ */
-            ink: '#1E191B',        /* สีดำหมึกพิมพ์ */
-            muted: '#5E5356',      /* สีเทาอมม่วงสำหรับคำอธิบาย */
-            line: '#E5D5DA',       /* สีเส้นขอบชมพูหม่น */
-            chula: '#C83E6B',      /* สีชมพูจุฬาฯ */
-            crimson: '#4A1525',    /* สีแดงเข้มสุขุมสำหรับปุ่มและส่วนท้าย */
+            base: '#09090B',
+            surface: '#121215',
+            surface2: '#18181B',
+            stroke: '#27272A',
+            chula: '#E84C88',
+            chulaDark: '#BE185D',
           }
         }
       }
     }
   </script>
 </head>
-<body class="bg-paper text-ink font-sans antialiased selection:bg-chula selection:text-white">
+<body class="bg-base text-zinc-100 font-sans antialiased selection:bg-chula selection:text-white">
 
-  <!-- ==================== 1. แถบเมนูด้านบน ==================== -->
-  <header class="sticky top-0 z-50 bg-paper/95 backdrop-blur border-b border-line">
+  <!-- ==================== แถบเมนูด้านบน ==================== -->
+  <header class="sticky top-0 z-50 bg-base/90 backdrop-blur-md border-b border-stroke">
     <div class="max-w-6xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between">
-      <a href="#" class="flex items-center gap-3">
-        <span class="w-2.5 h-2.5 rotate-45 bg-chula inline-block"></span>
-        <span class="font-serif font-bold text-2xl tracking-wider text-ink">SOPHIST</span>
-        <span class="hidden md:inline-block text-xs text-chula font-medium border-l border-line pl-3">
-          ถ่ายทอดโดยนิสิตเก่าจุฬาลงกรณ์มหาวิทยาลัย
+      <a href="index.html" class="flex items-center gap-3">
+        <span class="w-2.5 h-2.5 bg-chula inline-block"></span>
+        <span class="font-display font-bold text-xl tracking-wider text-white">SOPHIST</span>
+        <span class="hidden lg:inline-block text-xs text-zinc-400 border-l border-stroke pl-3">
+          กวดวิชาโดยนิสิตเก่าจุฬาฯ
         </span>
       </a>
 
-      <nav class="hidden md:flex items-center gap-7 text-sm text-muted">
-        <a href="#philosophy" class="hover:text-chula transition">แนวคิดการสอน</a>
-        <a href="#instructor" class="hover:text-chula transition">ประวัติผู้สอน (จุฬาฯ)</a>
-        <a href="#success" class="hover:text-chula transition">ความสำเร็จนักเรียน</a>
-        <a href="#courses" class="hover:text-chula transition">หลักสูตร</a>
+      <nav class="hidden md:flex items-center gap-7 text-sm text-zinc-400">
+        <a href="index.html" class="text-white font-medium">หน้าแรก</a>
+        <a href="instructor.html" class="hover:text-chula transition">ประวัติผู้สอน</a>
+        <a href="success.html" class="hover:text-chula transition">ความสำเร็จ & Testimony</a>
+        <a href="index.html#courses" class="hover:text-chula transition">หลักสูตรที่เปิดสอน</a>
       </nav>
 
-      <a href="#register" class="bg-chula hover:bg-crimson text-white text-sm font-medium px-5 py-2 transition">
+      <a href="index.html#register" class="bg-chula hover:bg-chulaDark text-white text-sm font-medium px-5 py-2 rounded transition">
         สมัครเรียน
       </a>
     </div>
   </header>
 
-  <!-- ==================== 2. ส่วนเปิดหน้าเว็บ (PHILOSOPHICAL HERO) ==================== -->
-  <section class="border-b border-line py-16 sm:py-24 relative overflow-hidden">
-    <div class="max-w-6xl mx-auto px-5 sm:px-8">
-      
-      <!-- ป้ายเกียรติคุณจุฬาฯ -->
-      <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 bg-blush border border-chula/30 text-crimson text-xs font-medium mb-8">
-        <span class="w-2 h-2 rounded-full bg-chula"></span>
-        <span>สอนและดูแลหลักสูตรโดยนิสิตเก่าจุฬาลงกรณ์มหาวิทยาลัย</span>
+  <!-- ==================== ส่วนเปิดหน้าเว็บ (HERO) ==================== -->
+  <section class="border-b border-stroke py-20 sm:py-28 relative overflow-hidden">
+    <div class="pointer-events-none absolute -top-24 right-0 w-[420px] h-[420px] rounded-full bg-chula/10 blur-[120px]"></div>
+
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 relative z-10">
+      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-chula/10 border border-chula/30 text-chula text-xs font-medium mb-7">
+        <span class="w-1.5 h-1.5 rounded-full bg-chula"></span>
+        <span>สอนและวางหลักสูตรโดยนิสิตเก่าจุฬาลงกรณ์มหาวิทยาลัย</span>
       </div>
 
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+      <div class="max-w-3xl">
+        <h1 class="text-3xl sm:text-5xl font-bold text-white leading-[1.2] tracking-tight mb-6">
+          ปูพื้นฐานให้แม่น วิเคราะห์ข้อสอบอย่างเป็นระบบ <span class="text-chula">สู่คณะและเป้าหมายที่ตั้งใจ</span>
+        </h1>
         
-        <!-- ฝั่งซ้าย: พาดหัวเล่นกับ Irony ของคำว่า Sophist -->
-        <div class="lg:col-span-7">
-          <h1 class="font-serif text-3xl sm:text-5xl font-semibold text-ink leading-[1.25] mb-6">
-            เข้าถึงแก่นแท้แบบ <span class="italic text-chula">Philosophy</span><br class="hidden sm:inline">
-            แต่เฉียบคมในสนามสอบแบบ <span class="underline decoration-chula/40 decoration-2 underline-offset-8">Sophist</span>
-          </h1>
-          
-          <p class="text-muted text-base sm:text-lg leading-relaxed mb-8 max-w-2xl">
-            การกวดวิชาคือศิลปะแห่งการเตรียมพร้อมเพื่อเอาชนะในสนามสอบจริง เราจึงผสานความเข้าใจเชิงลึกเข้ากับกลยุทธ์การวิเคราะห์โจทย์ที่ตรงประเด็น ถ่ายทอดจากประสบการณ์ตรงของรั้วจามจุรี
-          </p>
+        <p class="text-zinc-400 text-base sm:text-lg leading-relaxed mb-9 max-w-2xl">
+          สถาบันกวดวิชา Sophist เน้นการทำความเข้าใจโครงสร้างเนื้อหาและวิธีคิดวิเคราะห์อย่างถูกต้อง ถ่ายทอดประสบการณ์ตรงจากรั้วจุฬาฯ ดูแลใกล้ชิดในคลาสขนาดเล็ก
+        </p>
 
-          <div class="flex flex-wrap items-center gap-4">
-            <a href="#register" class="bg-crimson hover:bg-chula text-white text-sm font-medium px-7 py-3.5 transition">
-              ลงทะเบียนสมัครเรียน
-            </a>
-            <a href="#instructor" class="border border-ink/30 hover:border-chula hover:text-chula text-ink text-sm font-medium px-7 py-3.5 transition">
-              รู้จักผู้สอนและประวัติการศึกษา
-            </a>
-          </div>
+        <div class="flex flex-wrap items-center gap-4">
+          <a href="#register" class="bg-chula hover:bg-chulaDark text-white text-sm font-semibold px-7 py-3.5 rounded transition">
+            สมัครเรียนออนไลน์
+          </a>
+          <a href="#courses" class="bg-surface hover:bg-surface2 border border-stroke text-zinc-200 text-sm font-medium px-7 py-3.5 rounded transition">
+            ดูรายละเอียดหลักสูตร
+          </a>
         </div>
+      </div>
 
-        <!-- ฝั่งขวา: บทนิยามของสถาบัน (เล่นกับความหมาย Sophistry vs Philosophy) -->
-        <div id="philosophy" class="lg:col-span-5 bg-white border border-line p-7 sm:p-8 relative">
-          <div class="absolute top-0 left-0 w-full h-1 bg-chula"></div>
-          <div class="font-serif text-xs uppercase tracking-widest text-chula mb-3">
-            I. The Paradox of Tutoring
-          </div>
-          <h2 class="font-serif text-xl font-semibold text-ink mb-4">
-            ทำไมต้องชื่อ "SOPHIST"?
-          </h2>
-          <p class="text-sm text-muted leading-relaxed mb-4">
-            ในกรีกโบราณ <strong class="text-ink font-medium">นักปรัชญา (Philosophers)</strong> แสวงหาความจริงเชิงนามธรรม ขณะที่ <strong class="text-chula font-medium">กลุ่มโซฟิสต์ (Sophists)</strong> คือครูผู้ฝึกฝนวาทศิลป์และกลยุทธ์เพื่อชัยชนะในสนามแข่งขันจริง
-          </p>
-          <p class="text-sm text-muted leading-relaxed pb-5 border-b border-line">
-            ในห้องสอบที่มีเวลาจำกัด การรู้เนื้อหาอย่างเดียวไม่เพียงพอ <span class="text-ink font-medium">Sophist</span> จึงออกแบบการสอนให้ผู้เรียนเข้าใจรากฐานอย่างถ่องแท้ พร้อมติดอาวุธเทคนิคการตัดตัวเลือกและการตีโจทย์ที่แม่นยำ
-          </p>
-          <div class="pt-4 grid grid-cols-2 gap-4 text-xs">
-            <div>
-              <div class="text-muted">มาตรฐานการถ่ายทอด</div>
-              <div class="font-semibold text-ink mt-0.5">หลักสูตรโดยศิษย์เก่าจุฬาฯ</div>
-            </div>
-            <div>
-              <div class="text-muted">รูปแบบชั้นเรียน</div>
-              <div class="font-semibold text-ink mt-0.5">กลุ่มเล็ก ถาม-ตอบใกล้ชิด</div>
-            </div>
-          </div>
+      <!-- แถบสถิติ -->
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-6 mt-16 pt-10 border-t border-stroke">
+        <div>
+          <div class="font-display text-3xl sm:text-4xl font-bold text-chula">95%</div>
+          <div class="text-xs sm:text-sm text-zinc-400 mt-1">นักเรียนสอบติดคณะ/โรงเรียนเป้าหมาย</div>
         </div>
-
+        <div>
+          <div class="font-display text-3xl sm:text-4xl font-bold text-white">จุฬาฯ</div>
+          <div class="text-xs sm:text-sm text-zinc-400 mt-1">ถ่ายทอดโดยนิสิตเก่าโดยตรง</div>
+        </div>
+        <div>
+          <div class="font-display text-3xl sm:text-4xl font-bold text-white">3 สายวิชา</div>
+          <div class="text-xs sm:text-sm text-zinc-400 mt-1">อังกฤษ สังคมฯ และเตรียมสอบเข้าคณะ</div>
+        </div>
+        <div>
+          <div class="font-display text-3xl sm:text-4xl font-bold text-chula">กลุ่มเล็ก</div>
+          <div class="text-xs sm:text-sm text-zinc-400 mt-1">ซักถามและตรวจงานเขียนรายบุคคล</div>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- ==================== 3. ประวัติและประสบการณ์ของผู้สอน (CHULA ALUMNI) ==================== -->
-  <section id="instructor" class="py-20 bg-white border-b border-line">
+  <!-- ==================== ประวัติผู้สอน (สรุป + ลิงก์ไปหน้าเต็ม) ==================== -->
+  <section id="instructor" class="py-20 bg-surface border-b border-stroke">
     <div class="max-w-6xl mx-auto px-5 sm:px-8">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
         
-        <!-- รูปถ่ายผู้สอน -->
         <div class="lg:col-span-4">
-          <div class="border border-line p-2.5 bg-paper">
+          <div class="border border-stroke bg-base p-2 rounded-lg">
             <img 
               src="instructor.jpg" 
-              onerror="this.src='https://placehold.co/600x740/F6ECEF/8C3B54?text=รูปผู้สอน+(instructor.jpg)'" 
-              alt="ผู้สอนนิสิตเก่าจุฬาลงกรณ์มหาวิทยาลัย" 
-              class="w-full aspect-[4/5] object-cover"
+              onerror="this.src='https://placehold.co/600x740/18181B/E84C88?text=รูปผู้สอน+(instructor.jpg)'" 
+              alt="ผู้สอนสถาบัน Sophist" 
+              class="w-full aspect-[4/5] object-cover rounded"
             >
           </div>
-          <!-- ป้ายสัญลักษณ์สีชมพูจุฬาฯ -->
-          <div class="mt-3 bg-blush border border-chula/25 px-4 py-3 flex items-center gap-3">
-            <div class="w-2 h-8 bg-chula shrink-0"></div>
+          <div class="mt-3 bg-base border border-chula/30 rounded-lg px-4 py-3 flex items-center gap-3">
+            <div class="w-1.5 h-8 bg-chula rounded-full shrink-0"></div>
             <div class="text-xs leading-snug">
-              <div class="font-semibold text-crimson">Chulalongkorn University Alumni</div>
-              <div class="text-muted">นิสิตเก่าจุฬาลงกรณ์มหาวิทยาลัย</div>
+              <div class="font-semibold text-white">Chulalongkorn University Alumni</div>
+              <div class="text-chula">นิสิตเก่าจุฬาลงกรณ์มหาวิทยาลัย</div>
             </div>
           </div>
         </div>
 
-        <!-- รายละเอียดประวัติผู้สอน -->
         <div class="lg:col-span-8">
-          <div class="font-serif text-xs uppercase tracking-widest text-chula mb-2">
-            II. The Instructor
+          <div class="text-xs font-semibold uppercase tracking-widest text-chula mb-2">
+            Instructor Profile
           </div>
-          <h2 class="font-serif text-2xl sm:text-4xl font-semibold text-ink mb-2">
+          <h2 class="text-2xl sm:text-4xl font-bold text-white mb-2">
             อาจารย์ [ใส่ชื่อ-นามสกุลผู้สอน]
           </h2>
           <p class="text-chula font-medium text-base mb-6">
             นิสิตเก่าคณะ [ระบุคณะ] จุฬาลงกรณ์มหาวิทยาลัย • ผู้ก่อตั้งสถาบัน Sophist
           </p>
 
-          <blockquote class="border-l-2 border-chula pl-5 py-1 my-6 text-ink font-serif italic text-lg leading-relaxed bg-paper/60 pr-4">
-            "ข้อสอบไม่ได้วัดแค่ว่าใครจำได้มากกว่ากัน แต่วัดว่าใครมองเห็นโครงสร้างของปัญหาได้ขาดกว่ากัน หน้าที่ของเราคือเปลี่ยนความซับซ้อนให้กลายเป็นตรรกะที่จับต้องได้"
+          <blockquote class="border-l-2 border-chula pl-5 py-2 my-6 text-zinc-200 text-base sm:text-lg leading-relaxed bg-base/60 rounded-r">
+            "วิชาสายภาษาและสังคมศาสตร์ไม่ใช่เรื่องของการท่องจำ แต่คือการเข้าใจตรรกะของภาษาและบริบทของสังคม เมื่อผู้เรียนจับหลักได้ ข้อสอบที่ซับซ้อนจะกลายเป็นเรื่องที่วิเคราะห์ได้เป็นขั้นเป็นตอน"
           </blockquote>
 
-          <p class="text-muted text-sm sm:text-base leading-relaxed mb-8">
-            [เขียนแนะนำตัวเพิ่มเติม เช่น ประสบการณ์การเรียนในรั้วจุฬาฯ ความเชี่ยวชาญเฉพาะด้านในการติวสอบเข้ามหาวิทยาลัยหรือโรงเรียนชั้นนำ รวมถึงสไตล์การสอนที่ช่วยให้เด็กที่ไม่ถนัดวิชานี้กลับมาทำคะแนนได้ดีขึ้น]
+          <p class="text-zinc-400 text-sm sm:text-base leading-relaxed mb-8">
+            สำเร็จการศึกษาจากจุฬาลงกรณ์มหาวิทยาลัย มีความเชี่ยวชาญเฉพาะด้านในการวางพื้นฐานภาษาอังกฤษ สังคมศึกษาระดับมัธยมปลาย และการเตรียมความพร้อมนักเรียนเพื่อสอบเข้าคณะสายสังคมศาสตร์และมนุษยศาสตร์ในมหาวิทยาลัยชั้นนำ
           </p>
 
-          <!-- ประวัติการศึกษาและประสบการณ์ -->
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-8 pt-6 border-t border-line">
-            <div>
-              <h3 class="font-serif font-semibold text-lg text-ink mb-3 flex items-center gap-2">
-                <span class="w-1.5 h-1.5 bg-chula inline-block"></span>
-                วุฒิการศึกษาและเกียรติประวัติ
-              </h3>
-              <ul class="space-y-2.5 text-sm text-muted">
-                <li class="flex items-start gap-2.5">
-                  <span class="text-chula font-bold">—</span>
-                  <span><strong class="text-ink font-medium">จุฬาลงกรณ์มหาวิทยาลัย</strong> (คณะ... / เกียรตินิยม...)</span>
-                </li>
-                <li class="flex items-start gap-2.5">
-                  <span class="text-chula font-bold">—</span>
-                  <span>มัธยมศึกษาตอนปลาย โรงเรียน... (สายการเรียน...)</span>
-                </li>
-                <li class="flex items-start gap-2.5">
-                  <span class="text-chula font-bold">—</span>
-                  <span>ผลคะแนนสอบวัดระดับ / รางวัลทางวิชาการ...</span>
-                </li>
-              </ul>
-            </div>
-
-            <div>
-              <h3 class="font-serif font-semibold text-lg text-ink mb-3 flex items-center gap-2">
-                <span class="w-1.5 h-1.5 bg-chula inline-block"></span>
-                ประสบการณ์การติวและวิชาการ
-              </h3>
-              <ul class="space-y-2.5 text-sm text-muted">
-                <li class="flex items-start gap-2.5">
-                  <span class="text-chula font-bold">—</span>
-                  <span>ประสบการณ์ติวสอบเข้าและเพิ่มเกรดมากกว่า [X] ปี</span>
-                </li>
-                <li class="flex items-start gap-2.5">
-                  <span class="text-chula font-bold">—</span>
-                  <span>ดูแลนักเรียนสอบติดคณะชั้นนำในจุฬาฯ และมหาวิทยาลัยรัฐทั่วประเทศ</span>
-                </li>
-                <li class="flex items-start gap-2.5">
-                  <span class="text-chula font-bold">—</span>
-                  <span>ผู้พัฒนาเอกสารสรุปแนวคิดและคลังข้อสอบวิเคราะห์เฉพาะของสถาบัน</span>
-                </li>
-              </ul>
-            </div>
+          <div class="flex flex-wrap items-center gap-4 pt-4 border-t border-stroke">
+            <a href="instructor.html" class="inline-flex items-center gap-2 bg-base hover:bg-surface2 border border-chula/50 text-chula font-semibold text-sm px-6 py-3 rounded transition">
+              อ่านประวัติการศึกษาและประสบการณ์ฉบับเต็ม →
+            </a>
           </div>
-
         </div>
+
       </div>
     </div>
   </section>
 
-  <!-- ==================== 4. ความสำเร็จของนักเรียน (HALL OF FAME) ==================== -->
-  <section id="success" class="py-20 border-b border-line">
+  <!-- ==================== ความสำเร็จของผู้เรียน (โชว์รูปนักเรียนที่อนุญาต 1 คน + ลิงก์ดูแชททั้งหมด) ==================== -->
+  <section id="success" class="py-20 border-b border-stroke">
     <div class="max-w-6xl mx-auto px-5 sm:px-8">
-      <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 pb-6 border-b border-line">
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 pb-6 border-b border-stroke gap-4">
         <div>
-          <div class="font-serif text-xs uppercase tracking-widest text-chula mb-2">III. Agora & Triumphs</div>
-          <h2 class="font-serif text-2xl sm:text-4xl font-semibold text-ink">ความสำเร็จของนักเรียน</h2>
+          <div class="text-xs font-semibold uppercase tracking-widest text-chula mb-2">Student Achievements</div>
+          <h2 class="text-2xl sm:text-4xl font-bold text-white">ความสำเร็จของผู้เรียน</h2>
         </div>
-        <p class="text-sm text-muted mt-3 md:mt-0 max-w-md">
-          ผลลัพธ์จากการฝึกฝนอย่างเป็นระบบของลูกศิษย์ที่ก้าวเข้าสู่รั้วมหาวิทยาลัยและสถาบันเป้าหมาย
-        </p>
+        <a href="success.html" class="inline-flex items-center gap-2 text-sm font-semibold text-chula hover:text-pink-400 transition">
+          ดูแชทแจ้งผลสอบติดทั้งหมด (Testimony) →
+        </a>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-        
-        <!-- คนที่ 1 -->
-        <article class="bg-white border border-line group">
-          <img src="student1.jpg" onerror="this.src='https://placehold.co/600x450/F6ECEF/8C3B54?text=รูปนักเรียน+1'" alt="นักเรียนสอบติด" class="w-full h-60 object-cover border-b border-line">
-          <div class="p-6">
-            <div class="text-xs font-medium text-chula mb-2">สอบติดจุฬาลงกรณ์มหาวิทยาลัย</div>
-            <h3 class="font-serif text-lg font-semibold text-ink">น้องต้นกล้า (นายตัวอย่าง เรียนดี)</h3>
-            <p class="text-sm text-crimson font-medium mt-1">คณะอักษรศาสตร์ / รัฐศาสตร์ จุฬาฯ</p>
-            <p class="text-xs text-muted mt-4 pt-3 border-t border-line">
-              คอร์สเรียน: ตะลุยโจทย์โค้งสุดท้าย & คอร์สเนื้อหาเข้มข้น
+      <!-- การ์ดไฮไลต์นักเรียนคนเดียวที่อนุญาตให้แสดงใบหน้า -->
+      <article class="bg-surface border border-stroke rounded-xl overflow-hidden grid grid-cols-1 lg:grid-cols-12">
+        <div class="lg:col-span-5 bg-base border-b lg:border-b-0 lg:border-r border-stroke">
+          <img 
+            src="student1.jpg" 
+            onerror="this.src='https://placehold.co/700x700/18181B/E84C88?text=รูปนักเรียน+(student1.jpg)'" 
+            alt="นักเรียนสอบติด" 
+            class="w-full h-80 sm:h-96 lg:h-full object-cover"
+          >
+        </div>
+
+        <div class="lg:col-span-7 p-7 sm:p-10 flex flex-col justify-between">
+          <div>
+            <div class="flex flex-wrap items-center gap-2.5 mb-4">
+              <span class="px-3 py-1 bg-chula/15 border border-chula/30 text-chula text-xs font-semibold rounded-full">
+                สอบติดจุฬาลงกรณ์มหาวิทยาลัย
+              </span>
+              <span class="text-xs text-zinc-400">รุ่นปีการศึกษา 2568 – 2569</span>
+            </div>
+
+            <h3 class="text-2xl sm:text-3xl font-bold text-white mb-2">
+              น้อง[ชื่อเล่น] ([ชื่อ-นามสกุลนักเรียน])
+            </h3>
+            <p class="text-chula font-semibold text-base sm:text-lg mb-6">
+              คณะ[ระบุคณะ] จุฬาลงกรณ์มหาวิทยาลัย
+            </p>
+
+            <p class="text-zinc-300 text-sm sm:text-base leading-relaxed mb-6">
+              "[ใส่ข้อความสั้นๆ เกี่ยวกับความสำเร็จหรือความประทับใจของนักเรียนคนนี้ เช่น เริ่มเรียนตั้งแต่พื้นฐานจนสามารถทำคะแนนสอบ A-Level ภาษาอังกฤษและสังคมศึกษาได้ตามเป้า และสอบผ่านเข้าศึกษาต่อในคณะที่ตั้งใจ]"
             </p>
           </div>
-        </article>
 
-        <!-- คนที่ 2 -->
-        <article class="bg-white border border-line group">
-          <img src="student2.jpg" onerror="this.src='https://placehold.co/600x450/F6ECEF/8C3B54?text=รูปนักเรียน+2'" alt="นักเรียนสอบติด" class="w-full h-60 object-cover border-b border-line">
-          <div class="p-6">
-            <div class="text-xs font-medium text-chula mb-2">คะแนนสูงสุดของรุ่น</div>
-            <h3 class="font-serif text-lg font-semibold text-ink">น้องใบบัว (น.ส.ตัวอย่าง ใฝ่รู้)</h3>
-            <p class="text-sm text-crimson font-medium mt-1">คณะพาณิชยศาสตร์และการบัญชี จุฬาฯ</p>
-            <p class="text-xs text-muted mt-4 pt-3 border-t border-line">
-              คอร์สเรียน: ปูพื้นฐาน ม.ปลาย + เก็งข้อสอบจริง
+          <div class="pt-5 border-t border-stroke flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-zinc-400">
+            <div>หลักสูตรที่เรียน: <span class="text-zinc-200 font-medium">เตรียมตัวเข้าสายสังคมศาสตร์ มนุษยศาสตร์ & ภาษาอังกฤษ</span></div>
+            <div class="text-chula font-semibold">คะแนนเด่น: [ระบุคะแนน เช่น A-Level 85 คะแนน]</div>
+          </div>
+        </div>
+      </article>
+
+      <!-- แถบชวนกดเข้าไปดูรูปแชทแสดงความยินดีในหน้าความสำเร็จ & Testimony -->
+      <div class="mt-6 bg-surface2 border border-chula/40 rounded-xl p-6 sm:p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+        <div class="flex items-start gap-4">
+          <div class="w-11 h-11 rounded-lg bg-chula/15 border border-chula/30 text-chula flex items-center justify-center shrink-0 mt-0.5">
+            <!-- ไอคอนกล่องข้อความแชท -->
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z" />
+            </svg>
+          </div>
+          <div>
+            <h4 class="text-base sm:text-lg font-bold text-white">
+              ข้อความแชทแจ้งข่าวดีจากลูกศิษย์รุ่นที่ผ่านมา
+            </h4>
+            <p class="text-xs sm:text-sm text-zinc-400 mt-1">
+              ดูภาพแชทจริงที่น้องๆ ทักมาแจ้งผลสอบติดคณะรัฐศาสตร์ อักษรศาสตร์ นิติศาสตร์ และมหาวิทยาลัยชั้นนำ พร้อมรีวิวความรู้สึกหลังเรียน
             </p>
           </div>
-        </article>
+        </div>
 
-        <!-- คนที่ 3 -->
-        <article class="bg-white border border-line group">
-          <img src="student3.jpg" onerror="this.src='https://placehold.co/600x450/F6ECEF/8C3B54?text=รูปนักเรียน+3'" alt="นักเรียนสอบติด" class="w-full h-60 object-cover border-b border-line">
-          <div class="p-6">
-            <div class="text-xs font-medium text-chula mb-2">สอบติดห้องเรียนพิเศษ</div>
-            <h3 class="font-serif text-lg font-semibold text-ink">น้องภูผา (ด.ช.ตัวอย่าง มุ่งมั่น)</h3>
-            <p class="text-sm text-crimson font-medium mt-1">โรงเรียนเตรียมอุดมศึกษา / ห้อง Gifted</p>
-            <p class="text-xs text-muted mt-4 pt-3 border-t border-line">
-              คอร์สเรียน: เตรียมสอบเข้า ม.4 เข้มข้น
-            </p>
-          </div>
-        </article>
-
+        <a href="success.html" class="w-full md:w-auto text-center shrink-0 bg-chula hover:bg-chulaDark text-white text-sm font-semibold px-6 py-3.5 rounded transition">
+          ดูแชทความสำเร็จ & Testimony →
+        </a>
       </div>
+
     </div>
   </section>
 
-  <!-- ==================== 5. รายละเอียดคอร์สเรียน (CURRICULUM) ==================== -->
-  <section id="courses" class="py-20 bg-white border-b border-line">
+  <!-- ==================== หลักสูตรที่เปิดสอน (3 หลักสูตร) ==================== -->
+  <section id="courses" class="py-20 bg-surface border-b border-stroke">
     <div class="max-w-6xl mx-auto px-5 sm:px-8">
       <div class="mb-12">
-        <div class="font-serif text-xs uppercase tracking-widest text-chula mb-2">IV. Curriculum</div>
-        <h2 class="font-serif text-2xl sm:text-4xl font-semibold text-ink">หลักสูตรที่เปิดสอน</h2>
-        <p class="text-sm text-muted mt-2">ออกแบบเนื้อหาตามระดับพื้นฐานและเป้าหมายการสอบของนักเรียนแต่ละกลุ่ม</p>
+        <div class="text-xs font-semibold uppercase tracking-widest text-chula mb-2">Courses</div>
+        <h2 class="text-2xl sm:text-4xl font-bold text-white">หลักสูตรที่เปิดสอน</h2>
+        <p class="text-sm text-zinc-400 mt-2">ออกแบบเนื้อหาและแบบฝึกหัดให้สอดคล้องกับระดับพื้นฐานและเป้าหมายการสอบของผู้เรียนแต่ละกลุ่ม</p>
       </div>
 
-      <div class="border-t border-ink">
+      <div class="space-y-6">
         
-        <!-- คอร์สที่ 1 -->
-        <div class="py-8 border-b border-line grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <!-- หลักสูตรที่ 1 -->
+        <div class="p-6 sm:p-8 bg-base border border-stroke rounded-lg grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
           <div class="lg:col-span-3">
-            <span class="inline-block text-xs font-medium px-2.5 py-1 bg-paper border border-line text-ink mb-2">
-              ระดับมัธยมศึกษาตอนต้น
+            <span class="inline-block text-xs font-medium px-3 py-1 rounded bg-surface2 border border-stroke text-zinc-300 mb-2">
+              หลักสูตรที่ 01 • ทุกระดับชั้น
             </span>
-            <div class="text-xs text-chula font-medium">● เปิดรับสมัคร</div>
+            <div class="text-xs text-emerald-400 font-medium">● เปิดรับสมัคร (กลุ่มเล็ก / ตัวต่อตัว)</div>
           </div>
           <div class="lg:col-span-6">
-            <h3 class="font-serif text-xl font-semibold text-ink mb-2">คอร์สปูพื้นฐานและสร้างตรรกะทางวิชาการ</h3>
-            <p class="text-sm text-muted leading-relaxed mb-4">
-              ปรับวิธีคิดให้เข้าใจที่มาของเนื้อหา ลดการท่องจำโดยไม่เข้าใจ พร้อมแบบฝึกหัดไต่ระดับเพื่อยกระดับผลการเรียนในห้องเรียน
+            <h3 class="text-xl font-bold text-white mb-2">1. ภาษาอังกฤษ ทุกระดับ</h3>
+            <p class="text-sm text-zinc-300 leading-relaxed mb-4">
+              ปูพื้นฐานภาษาอังกฤษตั้งแต่โครงสร้างไวยากรณ์ (Grammar) การขยายคลังคำศัพท์เชิงวิชาการ ไปจนถึงเทคนิคการอ่านจับใจความ (Reading Comprehension) เพื่อใช้ทั้งการเพิ่มเกรดในโรงเรียน การสอบแข่งขันเข้า ม.1 / ม.4 และการสอบเข้ามหาวิทยาลัย (TGAT1 / A-Level ภาษาอังกฤษ)
             </p>
-            <div class="text-xs text-ink/80 space-y-1">
-              <div>• เรียนสดกลุ่มเล็ก พร้อมเอกสารประกอบการเรียนฉบับสมบูรณ์</div>
-              <div>• รอบเรียน: วันเสาร์ - อาทิตย์ เวลา 09.00 - 12.00 น.</div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-zinc-400 bg-surface p-4 rounded border border-stroke/70">
+              <div>• ปรับพื้นฐาน Grammar อย่างเป็นระบบ</div>
+              <div>• เทคนิคการอ่านบทความยาวและจับประเด็น</div>
+              <div>• ตะลุยโจทย์ TGAT1 & A-Level ภาษาอังกฤษ</div>
+              <div>• ฝึกทักษะการเขียนและวิเคราะห์โครงสร้างประโยค</div>
             </div>
           </div>
-          <div class="lg:col-span-3 lg:text-right flex flex-row lg:flex-col justify-between items-center lg:items-end gap-4">
+          <div class="lg:col-span-3 lg:text-right flex flex-row lg:flex-col justify-between items-center lg:items-end gap-4 pt-4 lg:pt-0 border-t lg:border-t-0 border-stroke h-full">
             <div>
-              <div class="text-xs text-muted">ค่าลงทะเบียน</div>
-              <div class="font-serif text-xl font-semibold text-ink">3,500 บาท</div>
+              <div class="text-xs text-zinc-500">ระดับผู้เรียน</div>
+              <div class="text-sm font-semibold text-white mt-0.5">ประถม – ม.ต้น – ม.ปลาย</div>
             </div>
-            <a href="#register" class="text-sm font-medium text-chula hover:underline">
-              สมัครคอร์สนี้ →
+            <a href="#register" class="bg-surface2 hover:bg-chula border border-stroke hover:border-chula text-white text-xs font-semibold px-5 py-2.5 rounded transition">
+              สมัครเรียนหลักสูตรนี้ →
             </a>
           </div>
         </div>
 
-        <!-- คอร์สที่ 2 -->
-        <div class="py-8 border-b border-line grid grid-cols-1 lg:grid-cols-12 gap-6 items-start bg-blush/50 px-4 -mx-4">
+        <!-- หลักสูตรที่ 2 -->
+        <div class="p-6 sm:p-8 bg-base border border-stroke rounded-lg grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
           <div class="lg:col-span-3">
-            <span class="inline-block text-xs font-medium px-2.5 py-1 bg-chula text-white mb-2">
-              สอบเข้า ม.4 / มหาวิทยาลัย
+            <span class="inline-block text-xs font-medium px-3 py-1 rounded bg-surface2 border border-stroke text-zinc-300 mb-2">
+              หลักสูตรที่ 02 • ม.4 – ม.6
             </span>
-            <div class="text-xs text-crimson font-medium">● หลักสูตรยอดนิยม</div>
+            <div class="text-xs text-emerald-400 font-medium">● เปิดรับสมัคร (กลุ่มเล็ก / ตัวต่อตัว)</div>
           </div>
           <div class="lg:col-span-6">
-            <h3 class="font-serif text-xl font-semibold text-ink mb-2">คอร์สเจาะลึกแนวข้อสอบ & กลยุทธ์สนามสอบจริง</h3>
-            <p class="text-sm text-muted leading-relaxed mb-4">
-              วิเคราะห์โครงสร้างข้อสอบย้อนหลังอย่างละเอียด ฝึกวิธีคิดแบบโซฟิสต์เพื่อจับจุดหลอกของข้อสอบและบริหารเวลาได้อย่างแม่นยำ
+            <h3 class="text-xl font-bold text-white mb-2">2. สังคมศึกษาระดับมัธยมปลาย</h3>
+            <p class="text-sm text-zinc-300 leading-relaxed mb-4">
+              ครอบคลุมเนื้อหาสังคมศึกษาครบทั้ง 5 สาระหลัก (ศาสนา หน้าที่พลเมือง เศรษฐศาสตร์ ประวัติศาสตร์ และภูมิศาสตร์) สอนให้เห็นความเชื่อมโยงของหลักการและเหตุการณ์ร่วมสมัย ลดการท่องจำแบบไร้ทิศทาง พร้อมเจาะลึกแนวข้อสอบ A-Level สังคมศึกษา และการสอบเก็บคะแนนในระดับชั้น ม.4–ม.6
             </p>
-            <div class="text-xs text-ink/80 space-y-1">
-              <div>• คลังข้อสอบเก่าพร้อมเฉลยวิเคราะห์ + จำลองสนามสอบจริง (Pre-Test)</div>
-              <div>• รอบเรียน: วันเสาร์ - อาทิตย์ เวลา 13.00 - 16.00 น.</div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-zinc-400 bg-surface p-4 rounded border border-stroke/70">
+              <div>• สรุปแก่นเนื้อหาครบทั้ง 5 สาระการเรียนรู้</div>
+              <div>• วิเคราะห์กลไกเศรษฐศาสตร์และกฎหมายเบื้องต้น</div>
+              <div>• เชื่อมโยงประวัติศาสตร์และภูมิศาสตร์อย่างเป็นเหตุเป็นผล</div>
+              <div>• ตะลุยคลังข้อสอบเก่า A-Level พร้อมเฉลยละเอียด</div>
             </div>
           </div>
-          <div class="lg:col-span-3 lg:text-right flex flex-row lg:flex-col justify-between items-center lg:items-end gap-4">
+          <div class="lg:col-span-3 lg:text-right flex flex-row lg:flex-col justify-between items-center lg:items-end gap-4 pt-4 lg:pt-0 border-t lg:border-t-0 border-stroke h-full">
             <div>
-              <div class="text-xs text-muted">ค่าลงทะเบียน</div>
-              <div class="font-serif text-xl font-semibold text-ink">4,500 บาท</div>
+              <div class="text-xs text-zinc-500">ระดับผู้เรียน</div>
+              <div class="text-sm font-semibold text-white mt-0.5">ม.4 – ม.6 และเด็กซิ่ว</div>
             </div>
-            <a href="#register" class="text-sm font-medium text-chula hover:underline">
-              สมัครคอร์สนี้ →
+            <a href="#register" class="bg-surface2 hover:bg-chula border border-stroke hover:border-chula text-white text-xs font-semibold px-5 py-2.5 rounded transition">
+              สมัครเรียนหลักสูตรนี้ →
             </a>
           </div>
         </div>
 
-        <!-- คอร์สที่ 3 -->
-        <div class="py-8 border-b border-ink grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <!-- หลักสูตรที่ 3 -->
+        <div class="p-6 sm:p-8 bg-base border-2 border-chula rounded-lg grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
           <div class="lg:col-span-3">
-            <span class="inline-block text-xs font-medium px-2.5 py-1 bg-paper border border-line text-ink mb-2">
-              โค้งสุดท้ายก่อนสอบ
+            <span class="inline-block text-xs font-semibold px-3 py-1 rounded bg-chula text-white mb-2">
+              หลักสูตรที่ 03 • เตรียมสอบเข้าคณะ
             </span>
-            <div class="text-xs text-chula font-medium">● เปิดรับสมัคร</div>
+            <div class="text-xs text-chula font-medium">★ หลักสูตรเฉพาะทาง</div>
           </div>
           <div class="lg:col-span-6">
-            <h3 class="font-serif text-xl font-semibold text-ink mb-2">คอร์สติวเข้มสรุปประเด็นสำคัญ (Intensive)</h3>
-            <p class="text-sm text-muted leading-relaxed mb-4">
-              สังเคราะห์ประเด็นที่ออกสอบบ่อย ปิดจุดอ่อนรายบุคคล และฝึกทำข้อสอบเสมือนจริงชุดล่าสุดก่อนลงสนามสอบ 1 เดือน
+            <h3 class="text-xl font-bold text-white mb-2">3. เตรียมตัวเข้าสายสังคมศาสตร์ มนุษยศาสตร์</h3>
+            <p class="text-sm text-zinc-300 leading-relaxed mb-4">
+              เจาะลึกทักษะเฉพาะทางสำหรับนักเรียนที่มุ่งเป้าเข้าศึกษาต่อในคณะสายสังคมศาสตร์และมนุษยศาสตร์ (เช่น รัฐศาสตร์ อักษรศาสตร์ นิติศาสตร์ เศรษฐศาสตร์ สังคมวิทยาและมานุษยวิทยา จิตวิทยา) ฝึกการคิดเชิงวิพากษ์ (Critical Thinking) การอ่านบทความวิชาการ การเขียนตอบข้อสอบอัตนัย และการวางแผนเตรียมตัวสู่รั้วจุฬาฯ และมหาวิทยาลัยชั้นนำ
             </p>
-            <div class="text-xs text-ink/80 space-y-1">
-              <div>• ชีทสรุปแก่นเนื้อหาหน้าห้องสอบ + แนะแนวแผนการอ่านหนังสือรายบุคคล</div>
-              <div>• รอบเรียน: ช่วงปิดภาคเรียน / ก่อนสอบ 1 เดือน</div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-zinc-300 bg-surface p-4 rounded border border-chula/30">
+              <div>• แนะแนวเจาะลึกแต่ละสาขาวิชาและเกณฑ์การรับเข้า</div>
+              <div>• ฝึกวิเคราะห์ประเด็นสังคม การเมือง และร่วมสมัย</div>
+              <div>• ทักษะการเขียนเรียงความและตอบข้อสอบอัตนัย</div>
+              <div>• ตรวจงานเขียนและให้คำปรึกษา Portfolio รายบุคคล</div>
             </div>
           </div>
-          <div class="lg:col-span-3 lg:text-right flex flex-row lg:flex-col justify-between items-center lg:items-end gap-4">
+          <div class="lg:col-span-3 lg:text-right flex flex-row lg:flex-col justify-between items-center lg:items-end gap-4 pt-4 lg:pt-0 border-t lg:border-t-0 border-stroke h-full">
             <div>
-              <div class="text-xs text-muted">ค่าลงทะเบียน</div>
-              <div class="font-serif text-xl font-semibold text-ink">2,900 บาท</div>
+              <div class="text-xs text-zinc-500">เป้าหมายคณะ</div>
+              <div class="text-sm font-semibold text-chula mt-0.5">รัฐศาสตร์ / อักษรฯ / นิติฯ ฯลฯ</div>
             </div>
-            <a href="#register" class="text-sm font-medium text-chula hover:underline">
-              สมัครคอร์สนี้ →
+            <a href="#register" class="bg-chula hover:bg-chulaDark text-white text-xs font-semibold px-5 py-2.5 rounded transition">
+              สมัครเรียนหลักสูตรนี้ →
             </a>
           </div>
         </div>
@@ -376,62 +346,30 @@
     </div>
   </section>
 
-  <!-- ==================== 6. ประสบการณ์จากผู้สอบจริง (DIALOGUES) ==================== -->
-  <section id="reviews" class="py-20 border-b border-line">
-    <div class="max-w-6xl mx-auto px-5 sm:px-8">
-      <div class="mb-12">
-        <div class="font-serif text-xs uppercase tracking-widest text-chula mb-2">V. Student Dialogues</div>
-        <h2 class="font-serif text-2xl sm:text-4xl font-semibold text-ink">ประสบการณ์จากผู้สอบจริง</h2>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
-        <!-- รีวิว 1 -->
-        <div class="border-l-2 border-chula pl-6 py-2">
-          <p class="text-ink/90 text-base leading-relaxed mb-5">
-            "ตอนแรกกังวลมากเพราะพื้นฐานไม่แน่น แต่พอมาเรียนที่นี่ อาจารย์อธิบายที่มาที่ไปของเนื้อหาให้เห็นภาพ ทำให้ไม่ต้องจำแบบนกแก้วนกขุนทอง พอเจอโจทย์พลิกแพลงในห้องสอบจริงก็สามารถวิเคราะห์และทำได้ทันเวลาครับ"
-          </p>
-          <div class="text-sm font-semibold text-ink">น้องต้นกล้า</div>
-          <div class="text-xs text-chula">สอบติดจุฬาลงกรณ์มหาวิทยาลัย</div>
-        </div>
-
-        <!-- รีวิว 2 -->
-        <div class="border-l-2 border-chula pl-6 py-2">
-          <p class="text-ink/90 text-base leading-relaxed mb-5">
-            "ชอบแนวทางการสอนที่ชี้ให้เห็นวิธีคิดของคนออกข้อสอบ ทำให้เราไม่หลงกลตัวเลือกหลอก และชุดข้อสอบจำลองที่สถาบันจัดให้ฝึกทำมีความใกล้เคียงกับข้อสอบจริงมาก ช่วยลดความตื่นเต้นในวันสอบได้เยอะเลยค่ะ"
-          </p>
-          <div class="text-sm font-semibold text-ink">น้องใบบัว</div>
-          <div class="text-xs text-chula">ผู้สอบผ่านรอบ Admission</div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ==================== 7. ใบสมัครออนไลน์ (GOOGLE FORM EMBED) ==================== -->
-  <section id="register" class="py-20 bg-white">
+  <!-- ==================== ใบสมัครออนไลน์ (GOOGLE FORM EMBED) ==================== -->
+  <section id="register" class="py-20 bg-base">
     <div class="max-w-4xl mx-auto px-5 sm:px-8">
-      <div class="mb-10 pb-6 border-b border-line">
-        <div class="font-serif text-xs uppercase tracking-widest text-chula mb-2">VI. Enrollment</div>
-        <h2 class="font-serif text-2xl sm:text-4xl font-semibold text-ink">กรอกใบสมัครเรียนออนไลน์</h2>
-        <p class="text-sm text-muted mt-2">
-          กรอกข้อมูลในแบบฟอร์มด้านล่าง เจ้าหน้าที่จะติดต่อกลับเพื่อยืนยันสิทธิ์และแจ้งรายละเอียดเพิ่มเติม
+      <div class="mb-10 pb-6 border-b border-stroke">
+        <div class="text-xs font-semibold uppercase tracking-widest text-chula mb-2">Enrollment</div>
+        <h2 class="text-2xl sm:text-4xl font-bold text-white">กรอกใบสมัครเรียนออนไลน์</h2>
+        <p class="text-sm text-zinc-400 mt-2">
+          เลือกหลักสูตรที่สนใจและกรอกข้อมูลในแบบฟอร์มด้านล่าง ผู้สอนจะติดต่อกลับเพื่อแนะนำรอบเรียนและรายละเอียดเพิ่มเติม
         </p>
       </div>
 
-      <!-- กล่องแสดงผล Google Form -->
-      <div class="border border-line bg-blush/30 p-2 sm:p-6">
+      <div class="border border-stroke bg-surface p-2 sm:p-5 rounded-lg">
         <iframe 
           src="https://docs.google.com/forms/d/e/1FAIpQLScWJ7X4Ko7JjQmdNGUaTvMLaGo-KAlPgJUeF4wjWbyNlyH3PQ/viewform?embedded=true" 
-          class="w-full h-[950px] border-0 bg-white"
+          class="w-full h-[950px] border-0 rounded bg-white"
           frameborder="0" 
           marginheight="0" 
           marginwidth="0">
           กำลังโหลดแบบฟอร์ม...
         </iframe>
 
-        <!-- ลิงก์สำรอง -->
-        <div class="mt-4 pt-4 border-t border-line flex flex-col sm:flex-row justify-between items-center gap-2 text-xs text-muted">
+        <div class="mt-4 pt-4 border-t border-stroke flex flex-col sm:flex-row justify-between items-center gap-2 text-xs text-zinc-400">
           <span>หากแบบฟอร์มไม่แสดงผลบนอุปกรณ์ของคุณ สามารถเปิดกรอกในหน้าต่างใหม่ได้</span>
-          <a href="https://forms.gle/VL1TDp6g8GdvSVuM7" target="_blank" rel="noopener noreferrer" class="font-medium text-chula hover:underline">
+          <a href="https://forms.gle/VL1TDp6g8GdvSVuM7" target="_blank" rel="noopener noreferrer" class="font-semibold text-chula hover:underline">
             เปิดแบบฟอร์มสมัครเรียน (Google Form) ↗
           </a>
         </div>
@@ -439,36 +377,39 @@
     </div>
   </section>
 
-  <!-- ==================== 8. ส่วนท้ายเว็บและช่องทางติดต่อ ==================== -->
-  <footer id="contact" class="bg-crimson text-[#F3E8EC] py-16 border-t border-line">
+  <!-- ==================== ส่วนท้ายเว็บ ==================== -->
+  <footer id="contact" class="bg-surface text-zinc-300 py-16 border-t border-stroke">
     <div class="max-w-6xl mx-auto px-5 sm:px-8 grid grid-cols-1 md:grid-cols-3 gap-10">
       <div>
-        <div class="font-serif text-white font-bold text-xl tracking-wider mb-3 flex items-center gap-2">
-          <span class="w-2 h-2 rotate-45 bg-chula inline-block"></span>
+        <div class="font-display text-white font-bold text-xl tracking-wider mb-3 flex items-center gap-2.5">
+          <span class="w-2.5 h-2.5 bg-chula inline-block"></span>
           SOPHIST
         </div>
-        <p class="text-sm text-[#D6BFC7] leading-relaxed">
-          สถาบันกวดวิชาและแนะแนวการศึกษาโดยนิสิตเก่าจุฬาลงกรณ์มหาวิทยาลัย ผสานความเข้าใจเชิงลึกเข้ากับกลยุทธ์การทำข้อสอบอย่างเป็นระบบ
+        <p class="text-sm text-zinc-400 leading-relaxed">
+          สถาบันกวดวิชาและแนะแนวการศึกษาโดยนิสิตเก่าจุฬาลงกรณ์มหาวิทยาลัย เปิดสอนภาษาอังกฤษทุกระดับ สังคมศึกษา ม.ปลาย และเตรียมสอบเข้าสายสังคมศาสตร์–มนุษยศาสตร์
         </p>
       </div>
       <div>
-        <div class="text-white text-sm font-medium mb-3">ติดต่อสอบถาม</div>
-        <ul class="space-y-2 text-sm text-[#D6BFC7]">
+        <div class="text-white text-sm font-semibold mb-3">เมนูหลัก</div>
+        <ul class="space-y-2 text-sm text-zinc-400">
+          <li><a href="index.html" class="hover:text-chula transition">หน้าแรก</a></li>
+          <li><a href="instructor.html" class="hover:text-chula transition">ประวัติและประสบการณ์ผู้สอน</a></li>
+          <li><a href="success.html" class="hover:text-chula transition">ความสำเร็จ & Testimony</a></li>
+          <li><a href="index.html#courses" class="hover:text-chula transition">หลักสูตรที่เปิดสอน</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="text-white text-sm font-semibold mb-3">ติดต่อสอบถาม</div>
+        <ul class="space-y-2 text-sm text-zinc-400">
           <li>โทรศัพท์: 08X-XXX-XXXX</li>
           <li>Line Official: @sophist</li>
           <li>Facebook: สถาบันกวดวิชา Sophist</li>
         </ul>
       </div>
-      <div>
-        <div class="text-white text-sm font-medium mb-3">สถานที่ตั้งและเวลาทำการ</div>
-        <p class="text-sm text-[#D6BFC7] leading-relaxed">
-          ระบุที่อยู่สถาบัน จุดสังเกต และเวลาเปิดทำการ (เช่น วันอังคาร - อาทิตย์ เวลา 09.00 - 18.00 น.)
-        </p>
-      </div>
     </div>
-    <div class="max-w-6xl mx-auto px-5 sm:px-8 mt-12 pt-6 border-t border-white/15 text-xs text-[#B89CA6] flex flex-col sm:flex-row justify-between gap-2">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 mt-12 pt-6 border-t border-stroke text-xs text-zinc-500 flex flex-col sm:flex-row justify-between gap-2">
       <span>© 2026 SOPHIST. All rights reserved.</span>
-      <span>Philosophy in Depth • Sophistry in Practice</span>
+      <span>สถาบันกวดวิชาและเตรียมสอบโดยนิสิตเก่าจุฬาฯ</span>
     </div>
   </footer>
 
